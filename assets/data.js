@@ -243,12 +243,6 @@ window.EXTRAS = [
     desc: 'Charcoal figures and drapery, a statue study and colored-pen hands.',
     brief: 'Observational drawing studies in charcoal, colored pencil and colored pen.',
     did: [], tools: ['Charcoal', 'Colored pencil', 'Colored pens'], type: 'Drawing studies', collaborators: '', recognition: '', video: ''
-  },
-  {
-    id: 'ig-sculpt', title: 'Sculpt study', genre: '3D', when: '2022', role: '3D Artist', color: '#2E2E33', badge: '',
-    desc: 'A digital sculpture study rendered in 3D.',
-    brief: 'A 3D sculpting study of a classical figure, rendered from several angles.',
-    did: [], tools: ['ZBrush', 'Cinema 4D'], type: '3D sculpt', collaborators: '', recognition: '', video: ''
   }
 ];
 
