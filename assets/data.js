@@ -386,6 +386,7 @@ window.LINKS = {
   email: 'mailto:evartsong@gmail.com',
   linkedin: 'https://www.linkedin.com/in/eva-song-5261561b7/',
   instagram: 'https://www.instagram.com/evartsong',
+  behance: 'https://www.behance.net/eva-song',
   resume: '/evasong-resume.pdf' /* drop the PDF into the site folder with this name (keep evasong_resume.pdf too, for old links) */
 };
 
