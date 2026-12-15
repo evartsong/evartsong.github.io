@@ -113,44 +113,43 @@
   }
   var tiersEl = document.getElementById('tiers');
   if (tiersEl && P.length) {
-    /* ranked layout, biggest first: the featured project, two beside it, three in thirds, four in quarters.
-       The 01–10 buttons above the grid choose which project takes the big featured spot. */
-    var rank = function (i) { return i === 0 ? 1 : i < 3 ? 2 : i < 6 ? 3 : 4; };
-    var renderTiers = function (sel) {
-      var order = [sel].concat(P.map(function (p, i) { return i; }).filter(function (i) { return i !== sel; }));
-      tiersEl.innerHTML = order.map(function (t, i) {
-      var p = P[t];
-      var feat = i === 0;
+    /* equal tiles in order 01-10: 3 columns on big screens, 2 on half-width windows and tablets,
+       1 on phones (style.css "Season pass: equal grid"). Nothing moves on hover: the tile under the
+       mouse tilts a few degrees toward it, a soft light follows the cursor and the description slides up. */
+    tiersEl.innerHTML = P.map(function (p, i) {
       var meta = p.season || upper(p.era); /* the tier number sits in the corner badge */
-      return '<a class="es-tile es-tile--r' + rank(i) + (feat ? ' es-tile--feat' : '') + '" href="' + projectUrl(p) + '" style="--c:' + p.color + '">' +
-        '<span class="es-tile__num" aria-hidden="true">' + num(t) + '</span>' +
+      return '<a class="es-tile" href="' + projectUrl(p) + '" style="--c:' + p.color + '">' +
+        '<span class="es-tile__num" aria-hidden="true">' + num(i) + '</span>' +
         '<img src="' + esc(tileImg(p)) + '"' + (p.tilePos ? ' style="object-position:' + esc(p.tilePos) + '"' : '') + ' alt="" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async">' +
+        '<span class="es-tile__glow" aria-hidden="true"></span>' +
         '<span class="es-tile__cap">' +
           '<span class="es-tile__text">' +
-            '<span class="es-tile__meta">' + esc(meta) + (feat && p.badge ? ' <b>' + esc(p.badge) + '</b>' : '') + '</span>' +
+            '<span class="es-tile__meta">' + esc(meta) + (p.badge ? ' <b>' + esc(p.badge) + '</b>' : '') + '</span>' +
             '<span class="es-tile__title">' + esc(p.title) + '</span>' +
-            '<span class="es-tile__genre">' + esc(feat ? p.desc : p.genre) + '</span>' +
+            '<span class="es-tile__genre">' + esc(p.genre) + '</span>' +
+            (p.desc ? '<span class="es-tile__more"><span>' + esc(p.desc) + '</span></span>' : '') +
           '</span>' +
-          (feat ? '<span class="es-btn">View project →</span>' : '') +
         '</span></a>';
-      }).join('');
-    };
-    renderTiers(0);
-    var numsEl = document.getElementById('pass-nums');
-    if (numsEl) {
-      numsEl.innerHTML = P.map(function (p, i) {
-        return '<button type="button" data-t="' + i + '" aria-pressed="' + (i === 0) + '" title="' + esc(p.title) + '" aria-label="Feature tier ' + num(i) + ': ' + esc(p.title) + '">' + num(i) + '</button>';
-      }).join('');
-      numsEl.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-t]');
-        if (!b) return;
-        renderTiers(+b.getAttribute('data-t'));
-        numsEl.querySelectorAll('[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        /* bring the grid into view if the featured tile is off screen */
-        var top = tiersEl.getBoundingClientRect().top;
-        if (top < 0 || top > window.innerHeight * 0.6) tiersEl.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }).join('');
+    /* tilt + light follow the mouse (mouse only, and not for people who turn motion off) */
+    var tiltOk = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    [].forEach.call(tiersEl.children, function (el) {
+      var raf = 0, mx = 0.5, my = 0.5;
+      var paint = function () {
+        raf = 0;
+        el.style.setProperty('--mx', (mx * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (my * 100).toFixed(1) + '%');
+        el.style.setProperty('--rx', ((0.5 - my) * 5).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', ((mx - 0.5) * 5).toFixed(2) + 'deg');
+      };
+      el.addEventListener('mousemove', function (e) {
+        if (!tiltOk.matches) return;
+        var r = el.getBoundingClientRect();
+        mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height;
+        if (!raf) raf = requestAnimationFrame(paint);
       });
-    }
+      el.addEventListener('mouseleave', function () { mx = my = 0.5; if (!raf) raf = requestAnimationFrame(paint); });
+    });
   }
 
   /* ---------- Media helpers (images come from assets/media.js) ---------- */

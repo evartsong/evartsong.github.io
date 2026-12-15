@@ -162,16 +162,7 @@
   /* ---------- 5. History: each chapter's date line types in as it arrives ---------- */
   each('.es-chapter__meta', function (m) { m.classList.add('mo-dec'); once(m, function () { decode(m, 0); }); });
 
-  /* ---------- 6. Season pass: picking a number makes the new featured title rise ---------- */
-  var passNums = document.getElementById('pass-nums');
-  if (passNums) passNums.addEventListener('click', function (e) {
-    if (!e.target.closest('[data-t]')) return;
-    /* main.js has just rebuilt the grid (its listener runs first) */
-    var t = document.querySelector('#tiers .es-tile--feat .es-tile__title');
-    if (!t) return;
-    words(t); t.classList.add('mo-rise');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { rise(t); }); });
-  });
+  /* 6. (removed 2026-12-14: Season pass tiles now grow on hover / swipe, see main.js) */
 
   /* ---------- 7. scroll-linked: title pulls apart, footer comes together ---------- */
   var foot = document.querySelector('.es-contact__head');

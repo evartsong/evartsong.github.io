@@ -1205,3 +1205,60 @@ body { background: var(--es-bg); }
 @media (max-width: 767px) {
   .es-trio { gap: 10px; } /* phones keep the same 2 stacked + 1 tall shape */
 }
+
+/* =====================================================================
+   Season pass: subtle tilt (2026-12-14). The layout never moves.
+   Mouse: the tile under the cursor tilts a few degrees toward it, lifts
+   slightly, a soft light follows the cursor (main.js sets --mx --my --rx --ry),
+   the picture zooms a touch and the short description slides up.
+   Phones / touch: tiles stay still, as before.
+   ===================================================================== */
+.es-bento { perspective: 1400px; }
+.es-bento .es-tile { --rx: 0deg; --ry: 0deg; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+.es-bento .es-tile__num { z-index: 3; }
+.es-bento .es-tile__cap { z-index: 2; }
+.es-tile__glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 45%); }
+.es-tile__more { display: grid; grid-template-rows: 0fr; opacity: 0; }
+.es-tile__more > span { min-height: 0; overflow: hidden; max-width: 46ch; font-size: 13px; line-height: 1.4; color: #D5DAE1; }
+.es-tile__more > span::before { content: ""; display: block; height: 6px; }
+@media (hover: hover) and (pointer: fine) {
+  .es-bento .es-tile:hover, .es-bento .es-tile:focus-visible { transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45); }
+  .es-bento .es-tile:hover .es-tile__glow { opacity: 1; }
+  .es-bento .es-tile:hover .es-tile__more, .es-bento .es-tile:focus-visible .es-tile__more { grid-template-rows: 1fr; opacity: 1; }
+  .es-bento .es-tile:hover img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .es-bento .es-tile { transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s, border-color 0.2s; }
+  .es-bento .es-tile img { transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1); }
+  .es-tile__glow { transition: opacity 0.35s; }
+  .es-tile__more { transition: grid-template-rows 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-bento .es-tile, .es-bento .es-tile:hover { transform: none; }
+}
+/* =====================================================================
+   Season pass: equal grid (2026-12-14). Every project the same size, in
+   order 01-10: 3 columns on big screens, 2 on half-width windows and
+   tablets, 1 on phones. A short last row is centered.
+   Touch screens show each description all the time (no hover there).
+   ===================================================================== */
+.es-bento { --gap: clamp(14px, 1.4vw, 20px); --cols: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); grid-template-columns: none; grid-auto-rows: auto; }
+.es-bento .es-tile { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0; aspect-ratio: 16 / 11; height: auto; border-radius: 16px; }
+.es-bento .es-tile__cap { padding: 72px 20px 18px; }
+.es-bento .es-tile__meta { font-size: 11px; }
+.es-bento .es-tile__title { margin-top: 6px; font-size: clamp(22px, 1.9vw, 30px); }
+.es-bento .es-tile__genre { display: block; margin-top: 4px; font-size: 13px; }
+.es-bento .es-tile__num { top: 14px; left: 14px; font-size: 11px; padding: 5px 9px; }
+.es-bento .es-tile img { object-position: 50% 45%; }
+@media (max-width: 1099px) { .es-bento { --cols: 2; } }
+@media (max-width: 639px) {
+  .es-bento { --cols: 1; }
+  .es-bento .es-tile { aspect-ratio: 4 / 3; border-radius: 14px; }
+  .es-bento .es-tile__cap { padding: 64px 16px 16px; }
+  .es-bento .es-tile__title { font-size: 26px; }
+}
+/* no hover on touch screens: show each description */
+@media (hover: none) {
+  .es-bento .es-tile__more { grid-template-rows: 1fr; opacity: 1; }
+}
