@@ -1262,3 +1262,36 @@ body { background: var(--es-bg); }
 @media (hover: none) {
   .es-bento .es-tile__more { grid-template-rows: 1fr; opacity: 1; }
 }
+/* =====================================================================
+   One hover style for every button (2026-12-14), same in light and dark.
+   Filled orange (View project, PRESS START): lifts 2px, a touch brighter, soft glow.
+   Outlined (section links, project jump bar, theme toggle, chips, stepper,
+   back to top, ghost buttons): orange border, strong text, faint orange tint.
+   Buttons over pictures (slideshow arrows): fill orange.
+   The current or selected one stays filled orange.
+   ===================================================================== */
+.es-btn, .es-start { transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background-color 0.18s ease; }
+.es-btn:not(.es-btn--ghost):hover, .es-btn:not(.es-btn--ghost):focus-visible,
+.es-start:hover, .es-start:focus-visible { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 10px 24px rgba(241, 90, 43, 0.28); }
+.es-btn:active, .es-start:active { transform: translateY(0); box-shadow: none; }
+
+.es-quick__links a, .es-jump a, .es-theme, .es-iconbtn, .es-chips a, .es-stepper a, .es-totop, .es-btn--ghost {
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, opacity 0.25s, transform 0.25s;
+}
+.es-quick__links a:not([aria-current="true"]):hover, .es-quick__links a:not([aria-current="true"]):focus-visible,
+.es-jump a:not([aria-current="true"]):hover, .es-jump a:not([aria-current="true"]):focus-visible,
+.es-chips a:not(.is-current):hover, .es-chips a:not(.is-current):focus-visible,
+.es-stepper a:hover, .es-stepper a:focus-visible,
+.es-theme:hover, .es-theme:focus-visible,
+.es-iconbtn:hover, .es-iconbtn:focus-visible,
+.es-totop:hover, .es-totop:focus-visible,
+.es-btn--ghost:hover, .es-btn--ghost:focus-visible {
+  border-color: var(--es-accent); color: var(--es-strong) !important; background-color: rgba(241, 90, 43, 0.12);
+}
+.es-btn--ghost:hover, .es-btn--ghost:focus-visible { transform: none; box-shadow: none; filter: none; }
+
+.es-story__arrow { transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s; }
+.es-story__arrow:hover, .es-story__arrow:focus-visible { opacity: 1; background: var(--es-accent); border-color: var(--es-accent); color: var(--es-on-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .es-btn:hover, .es-start:hover, .es-btn:focus-visible, .es-start:focus-visible { transform: none; }
+}
