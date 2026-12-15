@@ -184,7 +184,7 @@
     var prev = list[pi], next = list[ni];
     var unit = isQuest ? 'QUEST' : 'TIER';
     var urlOf = function (t) { return '/' + encodeURIComponent(t.id); };
-    document.title = p.title + ' — Eva Song';
+    document.title = 'Eva Song | ' + p.title;
 
     var chips = isQuest ? '' : P.map(function (t, i) {
       return '<a href="' + urlOf(t) + '" class="' + (i === idx ? 'is-current' : '') + '" title="' + esc(t.title) + '" aria-label="Tier ' + num(i) + ': ' + esc(t.title) + '"' + (i === idx ? ' aria-current="page"' : '') + '>' + num(i) + '</a>';
