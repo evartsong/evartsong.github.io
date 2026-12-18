@@ -252,6 +252,12 @@ window.EXTRAS = [
    id: a video side quest above (Voyage, Karaoke Cube). */
 window.QUESTS = [
   { type: 'painting', title: 'Viking portrait', image: 'images/ig-paintings/01.jpg', ratio: '1440 / 1800', tools: ['Acrylic'], color: '#2A2A2A' },
+  { type: 'ink', title: 'Overflow', image: 'images/play/048.jpg', ratio: '366 / 474', tools: ['Pen', 'Ink'], color: '#2A2A2A' },
+  { type: 'drawing', title: 'Fur and leopard', image: 'images/play/050.jpg', ratio: '404 / 495', tools: ['Charcoal', 'Colored pencil'], color: '#2A2A2A' },
+  { type: 'digital', title: 'Curly portrait', image: 'images/play/053.jpg', ratio: '343 / 449', tools: ['Photoshop'], color: '#2A2A2A' },
+  { type: 'drawing', title: 'Foliage girl', image: 'images/play/052.jpg', ratio: '284 / 568', tools: ['Graphite'], color: '#2A2A2A' },
+  { type: 'ink', title: 'Panda grove', image: 'images/play/049.jpg', ratio: '312 / 456', tools: ['Pen', 'Ink'], color: '#2A2A2A' },
+  { type: 'drawing', title: 'Long pose', image: 'images/play/051.jpg', ratio: '312 / 499', tools: ['Charcoal'], color: '#2A2A2A' },
   { type: 'ink', title: 'RIP Kobe', image: 'images/ig-ink/01.jpg', ratio: '1439 / 1669', tools: ['Pen', 'Ink'], color: '#2A2A2A' },
   { type: 'drawing', title: 'Statue study', image: 'images/ig-drawing/03.jpg', ratio: '1080 / 1080', tools: ['Charcoal', 'Colored pencil'], color: '#2A2A2A' },
   { type: 'sketch', title: 'Rhino studies', image: 'images/play/018.jpg', ratio: '1080 / 1080', tools: ['Pen'], color: '#2A2A2A' },
